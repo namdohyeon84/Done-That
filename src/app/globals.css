@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+/**
+ * 디자인 토큰 — 무채색 + 포인트 액센트 (인스타/디스코드 MZ 스타일)
+ * 라이트/다크는 .dark 클래스로 전환 (next-themes)
+ */
+@theme {
+  --color-background: #fafafa;
+  --color-foreground: #0a0a0a;
+  --color-muted: #737373;
+  --color-border: #e5e5e5;
+  --color-surface-elevated: #ffffff;
+  --color-surface-hover: #f5f5f5;
+  --color-accent: #5865f2;
+}
+
+.dark {
+  --color-background: #0c0c0e;
+  --color-foreground: #f4f4f5;
+  --color-muted: #a1a1aa;
+  --color-border: #27272a;
+  --color-surface-elevated: #18181b;
+  --color-surface-hover: #27272a;
+  --color-accent: #7289da;
+}
+
+@theme inline {
+  --color-background: var(--color-background);
+  --color-foreground: var(--color-foreground);
+  --color-muted: var(--color-muted);
+  --color-border: var(--color-border);
+  --color-surface-elevated: var(--color-surface-elevated);
+  --color-surface-hover: var(--color-surface-hover);
+  --color-accent: var(--color-accent);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-background text-foreground antialiased;
+  font-feature-settings: "rlig" 1, "calt" 1;
+}
+
+/* 모바일 하단 safe area (노치 대응) */
+.safe-area-pb {
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+
+/* 스크롤바 미니멀 스타일 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-border rounded-full;
+}
